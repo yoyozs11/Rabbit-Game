@@ -1,0 +1,39 @@
+# Unity 自動生成資料夾（不上傳）
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# MemoryCaptures 與 Recordings
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Asset Store 工具 / IDE 設定
+/[Aa]ssets/AssetStoreTools*
+/.vscode/
+/.vs/
+/.idea/
+
+# 自動產生的 C# 專案檔
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS 系統檔
+.DS_Store
+Thumbs.db
