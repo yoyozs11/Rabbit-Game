@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class TrainingDummy : MonoBehaviour
 {
@@ -7,7 +8,10 @@ public class TrainingDummy : MonoBehaviour
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private Color hitColor = Color.red; // 受擊閃爍顏色
 
+    [Header("死亡觸發事件 (選填)")]
+    public UnityEvent onDeath; // ★ 新增：在 Inspector 指定死後要呼叫的函式
     private float currentHealth;
+    private bool isDead = false; // ★ 新增：避免連續攻擊重複觸發 Die()
     private MeshRenderer meshRenderer;
     private Color originalColor;
     private Rigidbody rb;
@@ -60,9 +64,13 @@ public class TrainingDummy : MonoBehaviour
 
     private void Die()
     {
+        if (isDead) return;
+        isDead = true;
+
         Debug.Log($"<color=red>[擊破] {gameObject.name} 已被摧毀！</color>");
 
-        // 徹底銷毀自身物件
-        Destroy(gameObject, 0.05f); // 0.2 秒後銷毀
+        onDeath?.Invoke(); // ★ 觸發死亡事件
+
+        Destroy(gameObject, 0.05f);
     }
 }
