@@ -14,6 +14,7 @@ public class BossBulletEmitter : MonoBehaviour
     [Header("目標鎖定")]
     [SerializeField] private Transform playerTarget;   // 留空會自動抓取玩家
     [SerializeField] private bool lockHorizontalOnly = true; // 是否只在水平面上朝向玩家 (忽略高度差)
+    [SerializeField] private float detectionRange = 15f;     // 偵測到玩家的攻擊範圍
 
     [Header("預製體引用")]
     [SerializeField] private GameObject bulletPrefab;
@@ -66,6 +67,12 @@ public class BossBulletEmitter : MonoBehaviour
 
     void Update()
     {
+        if (!IsPlayerInRange())
+        {
+            // 沒進範圍時重置計時（如果想一進範圍就馬上打，可改成 timer = patternCooldown;）
+            timer = patternCooldown;
+            return;
+        }
         timer += Time.deltaTime;
         if (timer >= patternCooldown)
         {
@@ -98,6 +105,23 @@ public class BossBulletEmitter : MonoBehaviour
                 if (pObj != null) playerTarget = pObj.transform;
             }
         }
+    }
+
+    private bool IsPlayerInRange()
+    {
+        if (playerTarget == null)
+        {
+            FindPlayerTarget();
+            if (playerTarget == null) return false;
+        }
+
+        Vector3 diff = playerTarget.position - transform.position;
+        if (lockHorizontalOnly)
+        {
+            diff.y = 0f; // 跟朝向邏輯一致，只在水平面計算距離
+        }
+
+        return diff.sqrMagnitude <= detectionRange * detectionRange;
     }
 
     /// <summary>
@@ -300,5 +324,8 @@ public class BossBulletEmitter : MonoBehaviour
         Gizmos.DrawRay(pos, leftRot * forward * 4f);
         Gizmos.DrawRay(pos, rightRot * forward * 4f);
         Gizmos.DrawRay(pos, forward * 4.5f);
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(pos, detectionRange);
     }
 }

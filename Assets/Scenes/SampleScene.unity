@@ -3022,6 +3022,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 1
@@ -3191,6 +3192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 60
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 1
   currentPattern: 2
@@ -4953,6 +4955,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 1
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 3
@@ -6902,6 +6905,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 2
@@ -7183,6 +7187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 3
@@ -10337,6 +10342,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 3
@@ -12233,6 +12239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 1
+  detectionRange: 30
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 3
@@ -12528,6 +12535,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 2
@@ -14729,6 +14737,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 1
@@ -15344,6 +15353,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 3
@@ -16490,6 +16500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 3
@@ -19837,6 +19848,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 1
@@ -21737,6 +21749,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 1
@@ -24512,6 +24525,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 50
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 1
@@ -24793,6 +24807,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossBulletEmitter
   playerTarget: {fileID: 1824884992}
   lockHorizontalOnly: 0
+  detectionRange: 30
   bulletPrefab: {fileID: 9203166023577511992, guid: d77075bae2867c6418acef6ded4bf135, type: 3}
   useRandomPattern: 0
   currentPattern: 0
