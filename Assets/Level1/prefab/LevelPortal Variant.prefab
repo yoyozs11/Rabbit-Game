@@ -49,6 +49,18 @@ PrefabInstance:
       value: 'BossArena '
       objectReference: {fileID: 0}
     - target: {fileID: 5050204243098895472, guid: ca6ce10c2ce634149a8f0dd938958d6f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050204243098895472, guid: ca6ce10c2ce634149a8f0dd938958d6f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050204243098895472, guid: ca6ce10c2ce634149a8f0dd938958d6f, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050204243098895472, guid: ca6ce10c2ce634149a8f0dd938958d6f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -86,6 +98,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5050204243098895472, guid: ca6ce10c2ce634149a8f0dd938958d6f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5050204243098895472, guid: ca6ce10c2ce634149a8f0dd938958d6f, type: 3}
+      propertyPath: m_ConstrainProportionsScale
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

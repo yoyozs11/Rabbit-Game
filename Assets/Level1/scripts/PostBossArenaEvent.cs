@@ -48,7 +48,7 @@ public class PostBossArenaEvent : MonoBehaviour
     };
 
     [Header("圓柱中央跨關卡傳送門 (選填)")]
-    [SerializeField] private GamePortal centerPortalPrefab;
+    [SerializeField] private GameObject centerPortalPrefab;
     [SerializeField] private string targetSceneName = "BossArena";
     [SerializeField] private Vector3 centerPortalOffset = new Vector3(0f, 0.05f, 0f);
 
@@ -401,15 +401,16 @@ public class PostBossArenaEvent : MonoBehaviour
 
         if (centerPortalPrefab != null)
         {
-            GamePortal exitPortal = Instantiate(
+            GameObject exitPortalObj = Instantiate(
                 centerPortalPrefab,
                 circleCenter + centerPortalOffset,
                 Quaternion.identity,
                 root.transform
             );
-            exitPortal.name = "Portal_NextScene";
+            exitPortalObj.name = "Portal_NextScene";
 
-            if (!string.IsNullOrEmpty(targetSceneName))
+            GamePortal exitPortal = exitPortalObj.GetComponentInChildren<GamePortal>();
+            if (exitPortal != null && !string.IsNullOrEmpty(targetSceneName))
             {
                 exitPortal.ConfigureLoadScene(targetSceneName);
             }
