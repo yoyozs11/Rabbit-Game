@@ -29,6 +29,8 @@ public class ArenaGenerator : MonoBehaviour
     [SerializeField] private Material floorMaterial;
     [SerializeField] private Material wallMaterial;
     [SerializeField] private Material obstacleMaterial;
+    [Tooltip("每幾公尺重複一次貼圖（數值越小磚塊越密；設為 0 則維持預設 UV）")]
+    [SerializeField] private float textureTileWorldSize = 3f;
     [SerializeField] private string groundLayerName = "Ground"; // 必須與你專案的 Layer 名字一致
 
     // 存放生成的根節點
@@ -97,10 +99,12 @@ public class ArenaGenerator : MonoBehaviour
         floor.name = "Floor";
         floor.transform.SetParent(parent, false);
         floor.transform.localPosition = new Vector3(0, -floorThickness * 0.5f, 0);
-        floor.transform.localScale = new Vector3(arenaSize.x, floorThickness, arenaSize.y);
+        Vector3 floorScale = new Vector3(arenaSize.x, floorThickness, arenaSize.y);
+        floor.transform.localScale = floorScale;
         floor.layer = layer;
 
         if (floorMaterial != null) floor.GetComponent<Renderer>().sharedMaterial = floorMaterial;
+        ArenaMeshUVUtility.ApplyWorldScaleUV(floor, floorScale, textureTileWorldSize);
     }
 
     private void CreateWalls(Transform parent, int layer)
@@ -133,6 +137,7 @@ public class ArenaGenerator : MonoBehaviour
         wall.transform.localScale = scale;
 
         if (wallMaterial != null) wall.GetComponent<Renderer>().sharedMaterial = wallMaterial;
+        ArenaMeshUVUtility.ApplyWorldScaleUV(wall, scale, textureTileWorldSize);
     }
 
     private void CreatePillars(Transform parent, int layer)
@@ -160,6 +165,7 @@ public class ArenaGenerator : MonoBehaviour
                 pillar.transform.localScale = pillarSize;
 
                 if (obstacleMaterial != null) pillar.GetComponent<Renderer>().sharedMaterial = obstacleMaterial;
+                ArenaMeshUVUtility.ApplyWorldScaleUV(pillar, pillarSize, textureTileWorldSize);
             }
         }
     }
@@ -191,6 +197,7 @@ public class ArenaGenerator : MonoBehaviour
             platform.transform.localScale = platformSize;
 
             if (obstacleMaterial != null) platform.GetComponent<Renderer>().sharedMaterial = obstacleMaterial;
+            ArenaMeshUVUtility.ApplyWorldScaleUV(platform, platformSize, textureTileWorldSize);
         }
     }
 }

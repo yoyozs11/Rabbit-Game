@@ -57,12 +57,44 @@ public class BossBulletEmitter : MonoBehaviour
     [Range(0f, 1f)]
     [SerializeField] private float shootVolume = 0.7f;
 
+    [Header("外觀與動畫設定")]
+    [SerializeField] private Animator modelAnimator;
+    [SerializeField] private Transform visualRoot;
+    [SerializeField] private string attackTriggerName = "Attack";
+    [SerializeField] private bool rotateVisualToPlayer = true;
+    [SerializeField] private float visualTurnSpeed = 8f;
+    [SerializeField] private float visualYRotationOffset = 0f;
+    [Tooltip("進入遊玩模式播放動畫時，額外套用的垂直位移（負值往下移，例如 -3.5）")]
+    [SerializeField] private float playModeVisualOffsetY = -3.5f;
+
     private float timer = 0f;
     private Coroutine activePatternRoutine;
 
     void Start()
     {
         FindPlayerTarget();
+        if (modelAnimator == null) modelAnimator = GetComponentInChildren<Animator>();
+        if (visualRoot == null && modelAnimator != null) visualRoot = modelAnimator.transform;
+
+        if (modelAnimator != null)
+        {
+            // 確保所有敵人從一開始（包含遠處／鏡頭外）就持續播放 Fly 動畫，不會因為被剔除而掉回靜止高度
+            modelAnimator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            modelAnimator.Update(0f);
+        }
+
+        if (visualRoot != null && visualRoot != transform)
+        {
+            // 場地中的 BulletSpawner 父物件有旋轉 180° (X=180)，先將視覺模型在世界座標轉回正立，避免未進攻擊範圍前倒立導致高度過低
+            visualRoot.rotation = Quaternion.Euler(0f, visualRoot.eulerAngles.y, 0f);
+
+            if (Mathf.Abs(playModeVisualOffsetY) > 0.0001f)
+            {
+                Vector3 worldPos = visualRoot.position;
+                worldPos.y += playModeVisualOffsetY;
+                visualRoot.position = worldPos;
+            }
+        }
     }
 
     void Update()
@@ -73,6 +105,9 @@ public class BossBulletEmitter : MonoBehaviour
             timer = patternCooldown;
             return;
         }
+
+        UpdateVisualRotation();
+
         timer += Time.deltaTime;
         if (timer >= patternCooldown)
         {
@@ -144,8 +179,25 @@ public class BossBulletEmitter : MonoBehaviour
         return dir.sqrMagnitude > 0.001f ? dir.normalized : transform.forward;
     }
 
+    private void UpdateVisualRotation()
+    {
+        if (!rotateVisualToPlayer || visualRoot == null || playerTarget == null) return;
+
+        Vector3 dir = playerTarget.position - transform.position;
+        dir.y = 0f;
+        if (dir.sqrMagnitude <= 0.001f) return;
+
+        Quaternion targetRot = Quaternion.LookRotation(dir.normalized) * Quaternion.Euler(0f, visualYRotationOffset, 0f);
+        visualRoot.rotation = Quaternion.Slerp(visualRoot.rotation, targetRot, Time.deltaTime * visualTurnSpeed);
+    }
+
     public void TriggerCurrentPattern()
     {
+        if (modelAnimator != null && !string.IsNullOrEmpty(attackTriggerName))
+        {
+            modelAnimator.SetTrigger(attackTriggerName);
+        }
+
         if (activePatternRoutine != null)
         {
             StopCoroutine(activePatternRoutine);

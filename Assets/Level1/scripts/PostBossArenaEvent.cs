@@ -298,6 +298,9 @@ public class PostBossArenaEvent : MonoBehaviour
             }
         }
 
+        // 火把通常沒有 Collider，額外透過 Renderer 與 Light 找出圓內的火把並清除
+        CollectTorchesInsideCircle(toDestroy);
+
         foreach (GameObject obj in toDestroy)
         {
             Destroy(obj);
@@ -306,13 +309,41 @@ public class PostBossArenaEvent : MonoBehaviour
         Debug.Log($"[PostBossArenaEvent] 已清除圓內 {toDestroy.Count} 個物件。");
     }
 
+    private void CollectTorchesInsideCircle(HashSet<GameObject> toDestroy)
+    {
+        foreach (Renderer rend in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+        {
+            TryCollectTorch(rend.transform, toDestroy);
+        }
+
+        foreach (Light light in FindObjectsByType<Light>(FindObjectsSortMode.None))
+        {
+            TryCollectTorch(light.transform, toDestroy);
+        }
+    }
+
+    private void TryCollectTorch(Transform t, HashSet<GameObject> toDestroy)
+    {
+        GameObject target = GetTopDeletableRoot(t);
+        if (target == null || !IsTorchObject(target) || IsProtected(target)) return;
+
+        Vector2 flatOffset = new Vector2(
+            target.transform.position.x - circleCenter.x,
+            target.transform.position.z - circleCenter.z
+        );
+        if (flatOffset.magnitude <= clearRadius)
+        {
+            toDestroy.Add(target);
+        }
+    }
+
     private GameObject GetTopDeletableRoot(Transform t)
     {
         Transform current = t;
         while (current.parent != null)
         {
             string parentName = current.parent.name;
-            if (parentName == "Custom_Blocks" || parentName == "Generated_Custom_Arena" || parentName == "Walls")
+            if (parentName == "Custom_Blocks" || parentName == "Generated_Custom_Arena" || parentName == "Walls" || parentName == "Torches")
             {
                 return current.gameObject;
             }
@@ -321,14 +352,31 @@ public class PostBossArenaEvent : MonoBehaviour
         return current.gameObject;
     }
 
+    private bool IsTorchObject(GameObject obj)
+    {
+        if (obj.name.IndexOf("Torch", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        return obj.transform.parent != null && obj.transform.parent.name == "Torches";
+    }
+
+    private bool HasProtectedLight(GameObject obj)
+    {
+        Light[] lights = obj.GetComponentsInChildren<Light>(true);
+        foreach (Light l in lights)
+        {
+            if (l.type == LightType.Directional) return true;
+            if (l.gameObject.name.StartsWith("CeilingLight_", StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
+    }
+
     private bool IsProtected(GameObject obj)
     {
         if (obj == gameObject) return true;
         if (floorObject != null && (obj == floorObject || obj.transform.IsChildOf(floorObject.transform))) return true;
-        if (obj.name == "Floor" || obj.name == "Plane") return true;
+        if (obj.name == "Floor" || obj.name == "Ceiling" || obj.name == "Plane") return true;
         if (obj.CompareTag("Player") || obj.GetComponentInParent<PlayerCubeMovement>() != null) return true;
-        if (obj.GetComponentInChildren<Camera>() != null || obj.GetComponentInChildren<Light>() != null) return true;
-        if (obj.name == "MapGenerator" || obj.name == "Generated_Custom_Arena" || obj.name == "Walls") return true;
+        if (obj.GetComponentInChildren<Camera>() != null || HasProtectedLight(obj)) return true;
+        if (obj.name == "MapGenerator" || obj.name == "Generated_Custom_Arena" || obj.name == "Walls" || obj.name == "Torches" || obj.name == "Ceiling_Lights") return true;
 
         foreach (GameObject protectedObj in extraProtectedObjects)
         {
